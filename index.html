@@ -1,0 +1,890 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Terms & Conditions of Being Together | Naveen & Anushree</title>
+
+<style>
+:root {
+    --navy: #17283f;
+    --gold: #ad8950;
+    --paper: #f5f0e5;
+    --ink: #292c32;
+    --muted: #77736b;
+    --line: #d9cdb7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #d8d5ce;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.8;
+    padding: 35px 15px;
+}
+
+.document {
+    position: relative;
+    max-width: 950px;
+    margin: auto;
+    padding: 65px 75px;
+    background: var(--paper);
+    border: 1px solid #c9bda7;
+    box-shadow: 0 12px 40px rgba(0,0,0,.17);
+    overflow: hidden;
+}
+
+/* CUSTOM N&A WATERMARK */
+
+.watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: Georgia, serif;
+    font-size: 210px;
+    font-weight: bold;
+    letter-spacing: -15px;
+    color: rgba(173,137,80,.055);
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 0;
+}
+
+.document > *:not(.watermark) {
+    position: relative;
+    z-index: 1;
+}
+
+/* DOCUMENT HEADER */
+
+.header {
+    text-align: center;
+    border-bottom: 3px double var(--gold);
+    padding-bottom: 30px;
+    margin-bottom: 40px;
+}
+
+.seal {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    outline: 1px solid var(--gold);
+    outline-offset: 5px;
+    color: var(--navy);
+}
+
+.seal strong {
+    font-size: 31px;
+    letter-spacing: -3px;
+}
+
+.seal span {
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.document-label {
+    font-family: Arial, sans-serif;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 34px;
+    line-height: 1.3;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 17px;
+    color: var(--gold);
+    font-style: italic;
+    margin-top: 12px;
+}
+
+.reference {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+/* CONTENT */
+
+.intro {
+    margin-bottom: 35px;
+}
+
+.party-box {
+    border: 1px solid var(--line);
+    padding: 20px;
+    margin: 20px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    background: rgba(255,255,255,.25);
+}
+
+.party-box strong {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+.party-box span {
+    color: var(--navy);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.article {
+    margin-top: 40px;
+}
+
+.article-title {
+    background: var(--navy);
+    color: #f5e8ce;
+    padding: 12px 18px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--gold);
+}
+
+.clause {
+    margin-bottom: 23px;
+    padding-left: 15px;
+    border-left: 1px solid var(--line);
+}
+
+.clause h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.clause p {
+    font-size: 15px;
+    text-align: justify;
+}
+
+.numbered-list {
+    padding-left: 25px;
+}
+
+.numbered-list li {
+    margin-bottom: 10px;
+}
+
+.declaration {
+    margin-top: 35px;
+    padding: 30px;
+    border: 1px solid var(--gold);
+    background: rgba(173,137,80,.055);
+}
+
+.declaration h2 {
+    color: var(--navy);
+    text-align: center;
+    font-size: 21px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.declaration p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* SIGNATURES */
+
+.signatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    margin-top: 45px;
+}
+
+.signature-box {
+    padding-top: 20px;
+}
+
+.signature-line {
+    border-bottom: 1px solid var(--navy);
+    height: 65px;
+    margin-bottom: 10px;
+}
+
+.signature-box strong {
+    color: var(--navy);
+    font-size: 16px;
+}
+
+.signature-box p {
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* FINAL DECLARATION */
+
+.final-message {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 3px double var(--gold);
+}
+
+.final-message h2 {
+    color: var(--navy);
+    font-size: 25px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.final-message h3 {
+    color: var(--gold);
+    font-size: 23px;
+    margin: 20px 0;
+    font-style: italic;
+}
+
+.final-message p {
+    font-style: italic;
+    font-size: 14px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    .document {
+        padding: 35px 22px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .party-box,
+    .signatures {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .watermark {
+        font-size: 120px;
+    }
+
+    .reference {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .article-title {
+        font-size: 11px;
+    }
+}
+
+/* PRINT FORMATTING */
+
+@media print {
+    @page {
+        size: A4;
+        margin: 14mm;
+    }
+
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .document {
+        max-width: none;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    .watermark {
+        position: fixed;
+        color: rgba(173,137,80,.07);
+    }
+
+    .article-title {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .declaration,
+    .clause {
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="document">
+
+<div class="watermark">N&A</div>
+
+<header class="header">
+
+    <div class="seal">
+        <strong>N&A</strong>
+        <span>TOGETHER</span>
+    </div>
+
+    <div class="document-label">
+        PERSONAL UNDERSTANDING DOCUMENT
+    </div>
+
+    <h1>
+        Terms & Conditions<br>
+        of Being Together
+    </h1>
+
+    <div class="subtitle">
+        A Personal Understanding Between Naveen & Anushree
+    </div>
+
+    <div class="reference">
+        <span>DOCUMENT NO: NA-001</span>
+        <span>VERSION: 2.0</span>
+        <span>STATUS: PROPOSED</span>
+    </div>
+
+</header>
+
+<!-- PARTIES -->
+
+<section class="intro">
+
+    <h2>PARTIES INVOLVED</h2>
+
+    <div class="party-box">
+        <div>
+            <strong>PARTY A</strong>
+            <span>Naveen</span>
+        </div>
+
+        <div>
+            <strong>PARTY B</strong>
+            <span>Anushree</span>
+        </div>
+    </div>
+
+    <h2>PURPOSE OF THIS DOCUMENT</h2>
+
+    <p>
+        The purpose of these terms and conditions is to build a relationship
+        filled with genuine love, romance, care, understanding, friendship,
+        support, happiness, loyalty, and a little madness.
+    </p>
+
+    <p>
+        This document represents Naveen's personal expectations, thoughts,
+        imagination, and the kind of relationship he wishes to experience.
+    </p>
+
+</section>
+
+<!-- ARTICLE 1 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 1 – LOVE & AFFECTION</h2>
+
+<div class="clause">
+<h3>1.1 – Genuine Love</h3>
+<p>Love me deeply and crazily. Make me feel wanted, loved, and special. I want to feel that you're just as crazy about me as I am about you.</p>
+</div>
+
+<div class="clause">
+<h3>1.2 – Taking Initiative</h3>
+<p>Don't always wait for me. Sometimes call first, text first, plan first, and make the first move.</p>
+</div>
+
+<div class="clause">
+<h3>1.3 – Care & Attention</h3>
+<p>Notice even the smallest things about me. Ask whether I've eaten, how my day went, and whether I'm doing okay.</p>
+</div>
+
+<div class="clause">
+<h3>1.4 – Romance</h3>
+<p>Never stop being romantic, even after we get comfortable. Keep the romance alive with hugs, kisses, flirting, surprises, and little gestures.</p>
+</div>
+
+</section>
+
+<!-- ARTICLE 2 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 2 – UNDERSTANDING & ATTITUDE</h2>
+
+<div class="clause">
+<h3>2.1 – No Unnecessary Drama</h3>
+<p>Don't turn every little thing into a complaint. Let's enjoy each other instead of constantly worrying about what's missing.</p>
+</div>
+
+<div class="clause">
+<h3>2.2 – Understanding</h3>
+<p>Understand my silence, my craziness, my mood, and my stupid ideas. Don't judge me every time.</p>
+</div>
+
+<div class="clause">
+<h3>2.3 – No Sacrifice Counting</h3>
+<p>Never repeatedly remind me of what you've done or sacrificed for me. Love shouldn't become a competition about who has done more.</p>
+</div>
+
+<div class="clause">
+<h3>2.4 – Enjoy the Present</h3>
+<p>Don't worry too much about the future. Of course, we can dream and plan our future, but don't forget to enjoy the present while we're building it.</p>
+</div>
+
+<div class="clause">
+<h3>2.5 – No Comparisons</h3>
+<p>Never compare our relationship with other couples. Our relationship is ours, and it should have its own identity.</p>
+</div>
+
+</section>
+
+<!-- ARTICLE 3 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 3 – SUPPORT & PERSONALITY</h2>
+
+<div class="clause">
+<h3>3.1 – Support, Not Lectures</h3>
+<p>When I share an idea or a crazy plan, don't immediately start giving me lectures. Sometimes just say, "Let's do it, I'm with you."</p>
+</div>
+
+<div class="clause">
+<h3>3.2 – Be Yourself</h3>
+<p>Don't pretend to be someone else to impress me. I want to know and love the real you.</p>
+</div>
+
+<div class="clause">
+<h3>3.3 – Match My Madness</h3>
+<p>I love crazy things, spontaneous plans, and childish moments. Join me in that madness. If you're not naturally crazy, at least try to enjoy it with me.</p>
+</div>
+
+<div class="clause">
+<h3>3.4 – Take Initiative in Plans</h3>
+<p>Don't leave every date, surprise, and outing to me. Sometimes make plans specially for the two of us and surprise me.</p>
+</div>
+
+<div class="clause">
+<h3>3.5 – Share Your World</h3>
+<p>Tell me about your thoughts, dreams, ambitions, achievements, failures, success journey, and future destination. I want to know what's going on inside your mind.</p>
+</div>
+
+<div class="clause">
+<h3>3.6 – Be Childish Sometimes</h3>
+<p>You can be mature in the outside world, but with me, be playful, silly, naughty, and carefree. You don't always have to be serious around the person you love.</p>
+</div>
+
+</section>
+
+<!-- ARTICLE 4 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 4 – COMMUNICATION & CONNECTION</h2>
+
+<div class="clause">
+<h3>4.1 – No Courtroom Conversations</h3>
+<p>Don't turn every conversation into a courtroom. Don't demand explanations and clarifications for everything. Sometimes just understand the feeling and go with the flow.</p>
+</div>
+
+<div class="clause">
+<h3>4.2 – No Ego Battles</h3>
+<p>If something goes wrong, let's talk and fix it. Express what bothers you; don't just complain or blame me. Make me understand how you feel instead of making me feel guilty.</p>
+</div>
+
+<div class="clause">
+<h3>4.3 – Naughty & Playful Behaviour</h3>
+<p>Flirt with me, tease me, irritate me a little, and don't let our romance become boring. I want us to have fun like two kids in love.</p>
+</div>
+
+<div class="clause">
+<h3>4.4 – Be My Safe Place</h3>
+<p>I should be able to share my weaknesses, fears, secrets, and silly thoughts without worrying about being judged. I want to feel comfortable being myself with you.</p>
+</div>
+
+<div class="clause">
+<h3>4.5 – Express Your Feelings</h3>
+<p>If you're happy, show it. If you're upset, tell me. Express what's going on in your mind rather than expecting me to guess everything.</p>
+</div>
+
+</section>
+
+<!-- ARTICLE 5 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 5 – ADDITIONAL CONDITIONS & COMMITMENTS</h2>
+
+<div class="clause">
+<h3>5.1 – Respect the Agreed Expectations</h3>
+<p>Both parties should make genuine efforts to follow the agreed points and respect each other's expectations.</p>
+</div>
+
+<div class="clause">
+<h3>5.2 – No Cheating</h3>
+<p>Honesty and loyalty are non-negotiable. No cheating, dishonesty, or intentional betrayal. Both parties should remain faithful to each other.</p>
+</div>
+
+<div class="clause">
+<h3>5.3 – No Unnecessary Escalations</h3>
+<p>Don't turn small misunderstandings into major arguments. Discuss problems calmly and try to resolve them together.</p>
+</div>
+
+<div class="clause">
+<h3>5.4 – Be Honest About Your Limitations</h3>
+<p>If you are unable or uncomfortable following any particular point, communicate it openly to Naveen. Don't pretend, make false promises, or hide your feelings.</p>
+</div>
+
+<div class="clause">
+<h3>5.5 – Right to Express Disagreement</h3>
+<p>Anushree has every right to question, discuss, disagree with, or suggest changes to any point in this agreement. Nothing should be followed under pressure.</p>
+</div>
+
+<div class="clause">
+<h3>5.6 – Agreement Based on Naveen's Imagination</h3>
+<p>This document has been drafted based on Naveen's personal expectations, thoughts, imagination, and the kind of relationship he wishes to experience. It represents his vision of love and togetherness, not a list of perfect rules that Anushree must blindly follow.</p>
+</div>
+
+<div class="clause">
+<h3>5.7 – No Forced Commitments</h3>
+<p>If any point doesn't work for either person, discuss it openly. The intention is to understand each other, not to win arguments or force expectations.</p>
+</div>
+
+</section>
+
+<!-- ARTICLE 6 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 6 – MUTUAL UNDERSTANDING</h2>
+
+<ol class="numbered-list">
+<li>These expectations are not forced rules but things Naveen loves and wishes to experience in a relationship.</li>
+<li>Both parties are free to express their feelings, expectations, and opinions.</li>
+<li>Both parties should make genuine efforts to understand and support each other.</li>
+<li>Neither party is expected to be perfect.</li>
+<li>Both parties should be willing to learn, grow, and make beautiful memories together.</li>
+<li>Every expectation should be approached with mutual respect, willingness, and understanding.</li>
+</ol>
+
+</section>
+
+<!-- ARTICLE 7 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 7 – A PERSONAL DECLARATION</h2>
+
+<div class="clause">
+<p>There is something you should understand about me.</p>
+<br>
+<p>I'm someone who observes, experiences, and learns. I'm not someone who simply listens to advice and changes overnight.</p>
+<br>
+<p>I may not know how to do all these things myself, but I admire these qualities and want to learn and experience them too.</p>
+<br>
+<p>I don't expect perfection. I just want us to be crazy, romantic, childish, supportive, and genuinely happy together.</p>
+<br>
+<p>I want us to be lovers, best friends, partners in crime, and each other's biggest supporters.</p>
+<br>
+<p>I want to experience a relationship where both of us feel wanted, valued, understood, and excited about each other.</p>
+</div>
+
+</section>
+
+<!-- ARTICLE 8 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 8 – INITIAL STEP & FINAL DECISION</h2>
+
+<div class="clause">
+<h3>8.1 – First Initiative</h3>
+<p>Anushree is expected to take the first step and initiate the process of building this connection.</p>
+</div>
+
+<div class="clause">
+<h3>8.2 – Observation Period</h3>
+<p>Naveen will observe the efforts, understand the connection, and see how things develop.</p>
+</div>
+
+<div class="clause">
+<h3>8.3 – Personal Decision</h3>
+<p>Naveen will decide whether he genuinely likes the connection and wishes to proceed further.</p>
+</div>
+
+<div class="clause">
+<h3>8.4 – Communication of Decision</h3>
+<p>Once Naveen has made his decision, he will communicate it clearly to Anushree, whether positive or negative.</p>
+</div>
+
+<div class="clause">
+<h3>8.5 – Respect the Decision</h3>
+<p>Both parties should respect each other's decisions without pressure, unnecessary arguments, or hard feelings.</p>
+</div>
+
+</section>
+
+<!-- ARTICLE 9 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 9 – ACCEPTANCE & UNDERSTANDING</h2>
+
+<div class="clause">
+<p>If you're happy with these expectations and feel the same way, I'm more than happy to experience this beautiful madness with you.</p>
+<br>
+<p>But if this isn't what you want, that's completely fine too. We can happily remain friends rather than force something that doesn't feel right for either of us.</p>
+<br>
+<p>There should be no pressure, no force, and no obligation. It should be a mutual decision.</p>
+</div>
+
+</section>
+
+<!-- ARTICLE 10 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 10 – MAKING LOVE HAPPEN</h2>
+
+<div class="clause">
+<h3>10.1 – Make Me Fall in Love</h3>
+<p>Don't just expect me to fall in love with you. Make me experience the kind of love that naturally makes me fall for you. Let your actions, affection, care, and personality speak.</p>
+</div>
+
+<div class="clause">
+<h3>10.2 – Win My Heart Through Actions</h3>
+<p>Don't just tell me how much you love me. Show me through your efforts, attention, consistency, and little gestures.</p>
+</div>
+
+<div class="clause">
+<h3>10.3 – Make Me Feel Wanted</h3>
+<p>I want to feel that you genuinely want me in your life, not that you're simply waiting for me to give you attention.</p>
+</div>
+
+<div class="clause">
+<h3>10.4 – Create Emotional Connection</h3>
+<p>Let's build a connection where I look forward to talking to you, sharing my day, hearing your voice, and spending time together.</p>
+</div>
+
+<div class="clause">
+<h3>10.5 – Don't Expect Love on Demand</h3>
+<p>Don't expect me to express feelings that I haven't developed yet. Give me the opportunity to experience you, understand you, and develop those feelings naturally.</p>
+</div>
+
+</section>
+
+<!-- ARTICLE 11 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 11 – CARE, CONCERN & EFFORT</h2>
+
+<div class="clause">
+<h3>11.1 – Express Your Care</h3>
+<p>Don't assume that I know you care about me. Express it through your words and actions.</p>
+</div>
+
+<div class="clause">
+<h3>11.2 – Notice My Efforts</h3>
+<p>Appreciate even the smallest things I do. Sometimes a little appreciation means more than a thousand words.</p>
+</div>
+
+<div class="clause">
+<h3>11.3 – Check on Each Other</h3>
+<p>Don't wait for something to go wrong before asking whether everything is okay. Show interest in each other's everyday lives.</p>
+</div>
+
+<div class="clause">
+<h3>11.4 – Make Time for Each Other</h3>
+<p>No matter how busy life gets, make some time for meaningful conversations and moments together.</p>
+</div>
+
+<div class="clause">
+<h3>11.5 – Don't Make Affection One-Sided</h3>
+<p>Both of us should initiate affection, conversations, plans, and efforts. I don't want one person always chasing the other.</p>
+</div>
+
+<div class="clause">
+<h3>11.6 – Help Me Learn</h3>
+<p>Don't expect me to know everything about expressing love and care. Show me what makes you feel loved, communicate your expectations, and give me the opportunity to understand and learn. I may take time, but I'm willing to make an effort.</p>
+</div>
+
+<div class="clause">
+<h3>11.7 – Patience & Understanding</h3>
+<p>Don't judge my feelings only by how well I express them. Understand that we may have different ways of showing affection. Let's learn each other's language rather than expecting everything to happen automatically.</p>
+</div>
+
+</section>
+
+<!-- ARTICLE 12 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 12 – LITTLE THINGS THAT MATTER</h2>
+
+<div class="clause">
+<h3>12.1 – Random Messages</h3>
+<p>Send random messages just to make me smile.</p>
+</div>
+
+<div class="clause">
+<h3>12.2 – Unexpected Calls</h3>
+<p>Sometimes call me just because you want to hear my voice.</p>
+</div>
+
+<div class="clause">
+<h3>12.3 – Remember Little Things</h3>
+<p>Remember little things I tell you. The smallest details can make someone feel special.</p>
+</div>
+
+<div class="clause">
+<h3>12.4 – Celebrate Together</h3>
+<p>Celebrate my achievements and encourage me when I fail. I want us to be there for each other through success and difficult times.</p>
+</div>
+
+<div class="clause">
+<h3>12.5 – Make Ordinary Days Special</h3>
+<p>Make ordinary days feel special. Don't wait for birthdays, anniversaries, or special occasions to make me smile.</p>
+</div>
+
+<div class="clause">
+<h3>12.6 – Stay Emotionally Connected</h3>
+<p>Don't let distance, busy schedules, or routine make us emotionally distant. Keep finding little ways to stay connected.</p>
+</div>
+
+</section>
+
+<!-- ARTICLE 13 -->
+
+<section class="article">
+
+<h2 class="article-title">ARTICLE 13 – SIGNATURES</h2>
+
+<p>By signing below, both parties acknowledge that they have read and understood the expectations mentioned in this document.</p>
+
+<p>The signatures represent their willingness to discuss these expectations and decide whether they wish to build this connection together.</p>
+
+<div class="signatures">
+
+    <div class="signature-box">
+        <strong>PARTY A</strong>
+        <div class="signature-line"></div>
+        <p>Name: Naveen</p>
+        <p>Signature: ____________________</p>
+        <p>Date: ________________________</p>
+    </div>
+
+    <div class="signature-box">
+        <strong>PARTY B</strong>
+        <div class="signature-line"></div>
+        <p>Name: Anushree</p>
+        <p>Signature: ____________________</p>
+        <p>Date: ________________________</p>
+    </div>
+
+</div>
+
+</section>
+
+<!-- FINAL DECLARATION -->
+
+<section class="final-message">
+
+<h2>FINAL DECLARATION</h2>
+
+<p>This is not about finding a perfect person.</p>
+
+<br>
+
+<p>
+It's about finding someone who is willing to create an imperfect
+but beautiful relationship filled with love, laughter, romance,
+craziness, understanding, and unforgettable memories.
+</p>
+
+<br>
+
+<p>
+I don't want a relationship that feels like a responsibility.
+I want one that feels like happiness, excitement, and home.
+</p>
+
+<h3>Are you ready for this madness?</h3>
+
+<p><strong>Naveen & Anushree</strong></p>
+
+<br>
+
+<p>
+Terms and conditions include unlimited romance, random surprises,
+childish behaviour, spontaneous adventures, honest conversations,
+and a lifetime supply of craziness.
+</p>
+
+</section>
+
+<footer class="footer">
+PERSONAL & PLAYFUL UNDERSTANDING DOCUMENT
+<br><br>
+THIS DOCUMENT IS NOT LEGALLY BINDING
+</footer>
+
+</main>
+
+</body>
+</html>
