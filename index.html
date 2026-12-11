@@ -254,6 +254,68 @@ h1 {
     margin-top: 12px;
 }
 
+
+/* ONLINE SIGNATURE */
+.online-signature {
+    margin-top: 30px;
+    padding: 22px;
+    border: 1px solid var(--gold);
+    background: rgba(255,255,255,.32);
+}
+.online-signature h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+.online-signature p {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+.signature-input {
+    width: 100%;
+    max-width: 420px;
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fffdf8;
+    color: var(--ink);
+    font: 16px Georgia, serif;
+}
+.signature-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 11px 20px;
+    border: 0;
+    border-left: 3px solid var(--gold);
+    border-radius: 3px;
+    background: var(--navy);
+    color: #f5e8ce;
+    font: bold 12px Arial, sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+.signature-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+.signature-status {
+    margin-top: 12px;
+    font: 13px Arial, sans-serif;
+    color: var(--navy);
+    overflow-wrap: anywhere;
+}
+.saved-signature {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+.saved-signature strong {
+    color: var(--navy);
+}
+@media print {
+    .online-signature { display: none; }
+}
+
 /* FINAL DECLARATION */
 
 .final-message {
@@ -844,12 +906,31 @@ h1 {
 
     <div class="signature-box">
         <strong>PARTY B</strong>
-        <div class="signature-line"></div>
+        <div class="signature-line" id="partyBSignatureLine"></div>
         <p>Name: Anushree</p>
-        <p>Signature: ____________________</p>
-        <p>Date: ________________________</p>
+        <p>Signature: <span id="printedSignature">Pending</span></p>
+        <p>Date: <span id="printedSignatureDate">________________________</span></p>
     </div>
 
+</div>
+
+<div class="online-signature">
+    <h3>Anushree – Submit Your Typed Signature</h3>
+    <p>Type your name below if you wish to sign this personal understanding document.</p>
+    <label for="anushreeSignature">Full name</label><br>
+    <input class="signature-input" type="text" id="anushreeSignature"
+           maxlength="150" autocomplete="name" placeholder="Type your full name">
+    <br>
+    <button class="signature-button" id="saveSignatureButton" type="button">
+        SAVE SIGNATURE
+    </button>
+    <div class="signature-status" id="signatureStatus" role="status" aria-live="polite"></div>
+    <div class="saved-signature" id="savedSignaturePanel" hidden>
+        <strong>Saved signature:</strong>
+        <span id="savedSignatureName"></span><br>
+        <strong>Saved on:</strong>
+        <span id="savedSignatureDate"></span>
+    </div>
 </div>
 
 </section>
@@ -898,6 +979,105 @@ THIS DOCUMENT IS NOT LEGALLY BINDING
 </footer>
 
 </main>
+
+
+<script>
+(() => {
+    // Supabase project connection details.
+    const SUPABASE_URL = "https://nsxxhvwgbljnoqdhkahl.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EYgsjxlyWr7QdddOpFGydA_BppfHCo9";
+    const TABLE_URL = `${SUPABASE_URL}/rest/v1/contra_signature`;
+
+    const input = document.getElementById("anushreeSignature");
+    const button = document.getElementById("saveSignatureButton");
+    const status = document.getElementById("signatureStatus");
+    const panel = document.getElementById("savedSignaturePanel");
+    const savedName = document.getElementById("savedSignatureName");
+    const savedDate = document.getElementById("savedSignatureDate");
+    const printedName = document.getElementById("printedSignature");
+    const printedDate = document.getElementById("printedSignatureDate");
+
+    const headers = {
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+    };
+
+    function showSavedSignature(row) {
+        if (!row) return;
+        const date = row.created_at ? new Date(row.created_at) : null;
+        const dateText = date && !Number.isNaN(date.getTime())
+            ? date.toLocaleString()
+            : "Date unavailable";
+
+        savedName.textContent = row.signature || "";
+        savedDate.textContent = dateText;
+        printedName.textContent = row.signature || "Pending";
+        printedDate.textContent = dateText;
+        panel.hidden = false;
+    }
+
+    async function loadSavedSignature() {
+        try {
+            const response = await fetch(
+                `${TABLE_URL}?select=id,created_at,signature&order=created_at.desc&limit=1`,
+                { headers }
+            );
+            if (!response.ok) {
+                const detail = await response.text();
+                throw new Error(detail || `HTTP ${response.status}`);
+            }
+            const rows = await response.json();
+            if (rows.length) showSavedSignature(rows[0]);
+        } catch (error) {
+            status.textContent =
+                "Could not load the saved signature. Check Supabase Data API access and SELECT policy.";
+            console.error("Signature load error:", error);
+        }
+    }
+
+    button.addEventListener("click", async () => {
+        const signature = input.value.trim();
+        if (!signature) {
+            status.textContent = "Please type your name before saving.";
+            input.focus();
+            return;
+        }
+
+        button.disabled = true;
+        status.textContent = "Saving signature…";
+
+        try {
+            const response = await fetch(TABLE_URL, {
+                method: "POST",
+                headers: {
+                    ...headers,
+                    "Content-Type": "application/json",
+                    "Prefer": "return=representation"
+                },
+                body: JSON.stringify({ signature })
+            });
+
+            if (!response.ok) {
+                const detail = await response.text();
+                throw new Error(detail || `HTTP ${response.status}`);
+            }
+
+            const rows = await response.json();
+            if (rows.length) showSavedSignature(rows[0]);
+            status.textContent = "Your typed signature has been saved.";
+            input.value = signature;
+        } catch (error) {
+            console.error("Signature save error:", error);
+            status.textContent =
+                "Signature was not saved. Check that the table is exposed through the Data API and that the anon INSERT policy is enabled.";
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    loadSavedSignature();
+})();
+</script>
 
 </body>
 </html>
