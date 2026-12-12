@@ -1051,7 +1051,7 @@ THIS DOCUMENT IS NOT LEGALLY BINDING
 
 <script>
 (() => {
-    // Supabase project connection details.
+    // Supabase connection
     const SUPABASE_URL = "https://nsxxhvwgbljnoqdhkahl.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EYgsjxlyWr7QdddOpFGydA_BppfHCo9";
     const TABLE_URL = `${SUPABASE_URL}/rest/v1/contra_signature`;
@@ -1062,6 +1062,8 @@ THIS DOCUMENT IS NOT LEGALLY BINDING
     const panel = document.getElementById("savedSignaturePanel");
     const savedName = document.getElementById("savedSignatureName");
     const savedDate = document.getElementById("savedSignatureDate");
+
+    // These elements are optional in this HTML version.
     const printedName = document.getElementById("printedSignature");
     const printedDate = document.getElementById("printedSignatureDate");
 
@@ -1070,59 +1072,68 @@ THIS DOCUMENT IS NOT LEGALLY BINDING
         "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
     };
 
+    function displaySignature(name, dateText) {
+        if (savedName) savedName.textContent = name || "";
+        if (savedDate) savedDate.textContent = dateText || "";
+        if (printedName) printedName.textContent = name || "Pending";
+        if (printedDate) printedDate.textContent = dateText || "";
+        if (panel) panel.hidden = false;
+    }
+
     function showSavedSignature(row) {
         if (!row) return;
+
         const date = row.created_at ? new Date(row.created_at) : null;
         const dateText = date && !Number.isNaN(date.getTime())
             ? date.toLocaleString()
             : "Date unavailable";
 
-        savedName.textContent = row.signature || "";
-        savedDate.textContent = dateText;
-        printedName.textContent = row.signature || "Pending";
-        printedDate.textContent = dateText;
-        panel.hidden = false;
+        displaySignature(row.signature || "", dateText);
     }
 
     async function loadSavedSignature() {
         try {
             const response = await fetch(
                 `${TABLE_URL}?select=id,created_at,signature&order=created_at.desc&limit=1`,
-                { headers }
+                { method: "GET", headers }
             );
 
             const responseText = await response.text();
+
             if (!response.ok) {
-                throw new Error(`HTTP ${response.status}: ${responseText || response.statusText}`);
+                throw new Error(
+                    `HTTP ${response.status}: ${responseText || response.statusText}`
+                );
             }
 
-            let rows;
-            try {
-                rows = responseText.trim() ? JSON.parse(responseText) : [];
-            } catch (parseError) {
-                throw new Error(`Supabase returned a non-JSON response: ${responseText}`);
-            }
+            const rows = responseText.trim()
+                ? JSON.parse(responseText)
+                : [];
 
             if (!Array.isArray(rows)) {
-                throw new Error(`Unexpected response format: ${responseText}`);
+                throw new Error("Supabase returned an unexpected response.");
             }
 
-            if (rows.length) {
+            if (rows.length > 0) {
                 showSavedSignature(rows[0]);
-                return true;
             }
+            // No message is shown when the table is empty.
+            // A read failure must never be described as a save failure.
 
-            status.textContent = "No saved signature was found in the table yet.";
-            return false;
         } catch (error) {
-            console.error("Signature load error:", error);
-            status.textContent = `Saved-signature display could not load: ${error.message || error}`;
-            return false;
+            console.error("Signature loading error:", error);
+            // Keep the form usable. Do not show a false INSERT error.
         }
+    }
+
+    if (!input || !button || !status) {
+        console.error("Signature form elements are missing from the HTML.");
+        return;
     }
 
     button.addEventListener("click", async () => {
         const signature = input.value.trim();
+
         if (!signature) {
             status.textContent = "Please type your name before saving.";
             input.focus();
@@ -1130,7 +1141,7 @@ THIS DOCUMENT IS NOT LEGALLY BINDING
         }
 
         button.disabled = true;
-        status.textContent = "Saving signature…";
+        status.textContent = "Saving signature...";
 
         try {
             const response = await fetch(TABLE_URL, {
@@ -1143,48 +1154,43 @@ THIS DOCUMENT IS NOT LEGALLY BINDING
                 body: JSON.stringify({ signature })
             });
 
+            const responseText = await response.text();
+
             if (!response.ok) {
-                const detail = await response.text();
-                throw new Error(detail || `HTTP ${response.status}`);
+                throw new Error(
+                    `HTTP ${response.status}: ${responseText || response.statusText}`
+                );
             }
 
-            // Some successful REST responses may have an empty body.
-            // Do not treat an empty response body as a failed database insert.
-            const responseText = await response.text();
+            // The successful HTTP response confirms that Supabase accepted the INSERT.
             let rows = [];
 
             if (responseText.trim()) {
                 try {
                     rows = JSON.parse(responseText);
                 } catch (parseError) {
-                    console.warn("Signature saved, but response was not JSON:", parseError);
+                    console.warn("Could not parse INSERT response:", parseError);
                 }
             }
 
-            // HTTP success (2xx) means Supabase accepted the INSERT.
-            // Do not let a separate SELECT request change the INSERT result message.
-            if (Array.isArray(rows) && rows.length) {
+            if (Array.isArray(rows) && rows.length > 0) {
                 showSavedSignature(rows[0]);
             } else {
-                // Show the submitted name immediately; the database INSERT already succeeded.
-                savedName.textContent = signature;
-                savedDate.textContent = "Saved successfully";
-                printedName.textContent = signature;
-                printedDate.textContent = "Saved successfully";
-                panel.hidden = false;
+                // Display the submitted name even if Supabase returns no representation.
+                displaySignature(signature, "Saved successfully");
             }
 
             status.textContent = "Your typed signature has been saved successfully.";
-            input.value = signature;
+
         } catch (error) {
-            console.error("Signature save error:", error);
-            status.textContent =
-                `Signature save failed: ${error.message || error}. Check the browser console for details.`;
+            console.error("Signature saving error:", error);
+            status.textContent = `Signature save failed: ${error.message || error}`;
         } finally {
             button.disabled = false;
         }
     });
 
+    // Load any existing signature without interfering with the save status.
     loadSavedSignature();
 })();
 </script>
