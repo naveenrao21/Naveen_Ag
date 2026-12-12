@@ -499,32 +499,36 @@ h1 {
     <h2>INTRODUCTION – A NOTE ABOUT TRUST, BELIEF & THIS AGREEMENT</h2>
 
     <p>
-    First, I want you to understand that I created this agreement
-    not because I don't believe you, but because I want to share
-    my feelings, expectations, and what makes me happy.
-    I don't want you to see these points as restrictions or a test.
-    I simply want you to understand what I wish to experience with you.
-</p>
+        First, understand that this agreement is not a document created because
+        I don't believe you. It is a reflection of what I feel, what I expect,
+        what makes me happy, and what I genuinely wish to experience with you.
+        I don't want you to see these points as restrictions, conditions, or
+        a test that you have to pass. I want you to understand the person
+        behind these expectations.
+    </p>
 
-<p>
-    Trust is built through honesty, consistency, and actions,
-    not just promises. This agreement is here to make my expectations
-    clear instead of making you guess what I want or what makes me happy.
-</p>
+    <p>
+        Trust is not built through promises or beautiful words alone. It is
+        built through honesty, consistency, effort, and actions over time.
+        If you ask me what the use of this agreement is, my answer is simple:
+        it is here to make my expectations clear rather than leaving you to
+        guess what I need or what makes me happy.
+    </p>
 
-<p>
-    I don't expect you to be perfect. I just want genuine feelings,
-    care, understanding, and efforts that match your words.
-    I want our connection to be built on trust and genuine effort.
-</p>
+    <p>
+        I don't expect perfection, and I don't expect you to prove everything
+        through this document. I expect genuine intentions, emotional
+        understanding, and actions that match your words. I want us to
+        experience this connection with clarity, not confusion; with trust,
+        not constant doubt; and with genuine effort, not empty promises.
+    </p>
 
-<p>
-    Read these expectations and share your thoughts honestly.
-    You are free to agree, disagree, or discuss anything that
-    you don't feel comfortable with. I don't want you to accept
-    anything under pressure.
-</p>
-
+    <p>
+        This is an opportunity to understand each other better. Read these
+        expectations honestly, decide how you feel about them, and feel free
+        to discuss or disagree with anything that does not feel right to you.
+        Nothing in this document should be accepted under pressure.
+    </p>
 </section>
 
 <!-- ARTICLE 1 -->
@@ -1086,16 +1090,34 @@ THIS DOCUMENT IS NOT LEGALLY BINDING
                 `${TABLE_URL}?select=id,created_at,signature&order=created_at.desc&limit=1`,
                 { headers }
             );
+
+            const responseText = await response.text();
             if (!response.ok) {
-                const detail = await response.text();
-                throw new Error(detail || `HTTP ${response.status}`);
+                throw new Error(`HTTP ${response.status}: ${responseText || response.statusText}`);
             }
-            const rows = await response.json();
-            if (rows.length) showSavedSignature(rows[0]);
+
+            let rows;
+            try {
+                rows = responseText.trim() ? JSON.parse(responseText) : [];
+            } catch (parseError) {
+                throw new Error(`Supabase returned a non-JSON response: ${responseText}`);
+            }
+
+            if (!Array.isArray(rows)) {
+                throw new Error(`Unexpected response format: ${responseText}`);
+            }
+
+            if (rows.length) {
+                showSavedSignature(rows[0]);
+                return true;
+            }
+
+            status.textContent = "No saved signature was found in the table yet.";
+            return false;
         } catch (error) {
-            status.textContent =
-                "Could not load the saved signature. Check Supabase Data API access and SELECT policy.";
             console.error("Signature load error:", error);
+            status.textContent = `Saved-signature display could not load: ${error.message || error}`;
+            return false;
         }
     }
 
@@ -1126,14 +1148,38 @@ THIS DOCUMENT IS NOT LEGALLY BINDING
                 throw new Error(detail || `HTTP ${response.status}`);
             }
 
-            const rows = await response.json();
-            if (rows.length) showSavedSignature(rows[0]);
-            status.textContent = "Your typed signature has been saved.";
+            // Some successful REST responses may have an empty body.
+            // Do not treat an empty response body as a failed database insert.
+            const responseText = await response.text();
+            let rows = [];
+
+            if (responseText.trim()) {
+                try {
+                    rows = JSON.parse(responseText);
+                } catch (parseError) {
+                    console.warn("Signature saved, but response was not JSON:", parseError);
+                }
+            }
+
+            // HTTP success (2xx) means Supabase accepted the INSERT.
+            // Do not let a separate SELECT request change the INSERT result message.
+            if (Array.isArray(rows) && rows.length) {
+                showSavedSignature(rows[0]);
+            } else {
+                // Show the submitted name immediately; the database INSERT already succeeded.
+                savedName.textContent = signature;
+                savedDate.textContent = "Saved successfully";
+                printedName.textContent = signature;
+                printedDate.textContent = "Saved successfully";
+                panel.hidden = false;
+            }
+
+            status.textContent = "Your typed signature has been saved successfully.";
             input.value = signature;
         } catch (error) {
             console.error("Signature save error:", error);
             status.textContent =
-                "Signature was not saved. Check that the table is exposed through the Data API and that the anon INSERT policy is enabled.";
+                `Signature save failed: ${error.message || error}. Check the browser console for details.`;
         } finally {
             button.disabled = false;
         }
